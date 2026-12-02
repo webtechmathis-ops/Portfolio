@@ -64,6 +64,7 @@
 <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="/assets/vendor/SplitText.min.js" defer></script>
 <script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/vendor/botid.min.js" defer></script>
 <script src="/assets/js/eggs.js?v={{ hashes.eggs }}" defer></script>
 <script src="/assets/js/app.js?v={{ hashes.app }}" defer></script>
 </head>
@@ -92,7 +93,7 @@
           {% endfor %}
         </div>
         <div class="hero__actions" data-intro>
-          <a class="btn btn--solid" href="{{ c.hero.cv_href }}" download>{{ icon('down') }}<span>{{ c.hero.cv_btn }}</span></a>
+          <a class="btn btn--solid" href="/api/cv/{{ c.hero.cv_lang }}" data-cv="{{ c.hero.cv_lang }}" rel="nofollow">{{ icon('down') }}<span>{{ c.hero.cv_btn }}</span></a>
           <button class="btn" type="button" data-lucky>{{ c.hero.lucky }}</button>
         </div>
       </div>
@@ -204,8 +205,8 @@
             <button class="btn phone-btn" type="button" data-phone>{{ c.contact.phone }}</button>
             <button class="btn" type="button" data-copy="__SITE_EMAIL__" data-email-block="__SITE_EMAIL__"><span>{{ c.contact.copy_label }}</span></button>
             {% if linkedin %}<a class="btn" href="{{ linkedin }}" rel="me noopener" target="_blank">{{ c.contact.linkedin }}</a>{% endif %}
-            <a class="btn btn--solid" href="/assets/cv/CV-Mathis-Bricourt-SEO-GEO.pdf" download>{{ icon('down') }}<span>{{ c.contact.cv_fr }}</span></a>
-            <a class="btn" href="/assets/cv/Resume-Mathis-Bricourt-SEO-GEO-EN.pdf" download>{{ icon('down') }}<span>{{ c.contact.cv_en }}</span></a>
+            <a class="btn btn--solid" href="/api/cv/fr" data-cv="fr" rel="nofollow">{{ icon('down') }}<span>{{ c.contact.cv_fr }}</span></a>
+            <a class="btn" href="/api/cv/en" data-cv="en" rel="nofollow">{{ icon('down') }}<span>{{ c.contact.cv_en }}</span></a>
           </div>
           <p class="ad__note">{{ c.contact.note }}</p>
         </div>
@@ -230,7 +231,7 @@
         <div class="kp__links">
           <a href="mailto:__SITE_EMAIL__" data-email-block="__SITE_EMAIL__">{{ c.kp.mail }}</a>
           {% if linkedin %}<a href="{{ linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>{% endif %}
-          <a href="{{ c.hero.cv_href }}" download>{{ c.kp.cv }}</a>
+          <a href="/api/cv/{{ c.hero.cv_lang }}" data-cv="{{ c.hero.cv_lang }}" rel="nofollow">{{ c.kp.cv }}</a>
         </div>
       </div>
     </aside>

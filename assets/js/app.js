@@ -244,6 +244,39 @@
     if (v.indexOf("@") < 1) el.hidden = true;
   });
 
+  // ---------- CV PDF protégé par Vercel BotID ----------
+  const CVT = lang === "fr"
+    ? { busy: "Vérification anti-bot…", blocked: "Téléchargement refusé : le détecteur t'a pris pour un robot.", fail: "Téléchargement impossible pour le moment.", fallback: "Réessaie, ou écris-moi : je t'envoie le CV directement." }
+    : { busy: "Bot check…", blocked: "Download refused: the detector took you for a robot.", fail: "Download unavailable right now.", fallback: "Try again, or email me: I'll send the resume directly." };
+  d.querySelectorAll("[data-cv]").forEach((a) => a.addEventListener("click", async (e) => {
+    e.preventDefault();
+    if (a.getAttribute("aria-busy") === "true") return;
+    const l = a.getAttribute("data-cv") === "en" ? "en" : "fr";
+    const label = a.querySelector("span") || a;
+    const prev = label.textContent;
+    a.setAttribute("aria-busy", "true");
+    label.textContent = CVT.busy;
+    try {
+      const r = await fetch("/api/cv/" + l, { credentials: "same-origin" });
+      if (!r.ok) throw r.status;
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const dl = d.createElement("a");
+      dl.href = url;
+      dl.download = l === "en" ? "Resume-Mathis-Bricourt-SEO-GEO-EN.pdf" : "CV-Mathis-Bricourt-SEO-GEO.pdf";
+      d.body.appendChild(dl);
+      dl.click();
+      dl.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      Q() && setTimeout(() => Q().unlock("p-botid"), 700);
+    } catch (st) {
+      Q() && Q().toast({ icon: "🤖", title: st === 403 ? CVT.blocked : CVT.fail, msg: CVT.fallback });
+    } finally {
+      a.removeAttribute("aria-busy");
+      label.textContent = prev;
+    }
+  }));
+
   // ---------- J'ai de la chance ----------
   d.querySelectorAll("[data-lucky]").forEach((b) => b.addEventListener("click", () => {
     goTo(d.getElementById("contact"));

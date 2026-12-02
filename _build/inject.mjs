@@ -10,7 +10,7 @@ const email = (process.env.SITE_EMAIL || "").trim();
 const valid = /^[^@\s"<>]+@[^@\s"<>]+\.[^@\s"<>]+$/.test(email);
 if (!valid) console.warn("[inject] SITE_EMAIL absente ou invalide : les blocs mail seront masqués sur le site.");
 
-const SKIP = new Set([".git", ".github", "_build", "public", "node_modules", ".vercel", "README.md", ".gitignore", ".vercelignore", "vercel.json", "package.json", "package-lock.json"]);
+const SKIP = new Set([".git", ".github", "_build", "public", "api", "private", "node_modules", ".vercel", "README.md", ".gitignore", ".vercelignore", "vercel.json", "package.json", "package-lock.json"]);
 const TEXT = new Set([".html", ".txt", ".xml", ".js", ".css", ".json", ".webmanifest", ".md"]);
 
 fs.rmSync(out, { recursive: true, force: true });

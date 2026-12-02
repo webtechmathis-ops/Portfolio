@@ -80,6 +80,11 @@
       hint: { fr: "L'étoile de l'Aperçu IA cache une recette. Insiste.", en: "The AI Overview star hides a recipe. Insist." },
       msg: { fr: "Mai 2024 : un Aperçu IA conseille de mettre de la colle dans la sauce pour que le fromage tienne. Ici, les sources sont vérifiées.", en: "May 2024: an AI Overview suggests adding glue to the sauce so the cheese sticks. Here, sources are checked." } },
 
+    { id: "p-botid", cat: "page",
+      t: { fr: "Captcha invisible", en: "Invisible CAPTCHA" },
+      hint: { fr: "Télécharge le CV : un contrôle t'attend, sans que tu le voies.", en: "Download the resume: a check awaits you, unseen." },
+      msg: { fr: "Tu viens de passer un captcha sans le voir : Vercel BotID a vérifié que tu es humain avant d'envoyer le PDF. Les robots, eux, prennent un 403.", en: "You just passed a CAPTCHA without seeing it: Vercel BotID checked you're human before sending the PDF. Bots get a 403." } },
+
     // --- Barre de recherche ---
     { id: "s-site", cat: "search",
       t: { fr: "site:", en: "site:" },

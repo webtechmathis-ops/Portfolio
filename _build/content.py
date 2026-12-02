@@ -7,7 +7,7 @@ remplacé au déploiement par la variable d'environnement SITE_EMAIL (voir _buil
 
 BASE_URL = "https://mathis-bricourt.vercel.app"
 EMAIL = "__SITE_EMAIL__"
-LINKEDIN_URL = ""  # ex. "https://www.linkedin.com/in/xxxx" : laisser vide pour masquer le lien
+LINKEDIN_URL = "https://www.linkedin.com/in/mathis-bricourt-4b2364178/"  # laisser vide pour masquer le lien
 PHOTO = "mathis-bricourt-consultant-seo-geo-paris-expert-referencement-pas-cher-meilleur-seo-france"
 LASTMOD = "2026-12-02"
 
@@ -44,11 +44,11 @@ CONTENT = {
             "sitelinks": [
                 ("#experiences", "Expériences", "Gardenz, freelance, Kwantic, Cdiscount, Incomm"),
                 ("#competences", "Compétences", "SEO technique, GEO, netlinking, dev"),
-                ("#contact", "Contact", "Mail, téléphone, CV en PDF"),
+                ("#contact", "Contact", "Mail, téléphone, LinkedIn, CV en PDF"),
                 ("#questions", "Autres questions", "GEO, outils, et la question qui fâche"),
             ],
             "cv_btn": "Télécharger le CV (PDF)",
-            "cv_href": "/assets/cv/CV-Mathis-Bricourt-SEO-GEO.pdf",
+            "cv_lang": "fr",
             "lucky": "J'ai de la chance",
         },
         "zero": {
@@ -207,11 +207,11 @@ CONTENT = {
             "sitelinks": [
                 ("#experiences", "Experience", "Gardenz, freelance, Kwantic, Cdiscount, Incomm"),
                 ("#competences", "Skills", "Technical SEO, GEO, link building, dev"),
-                ("#contact", "Contact", "Email, phone, PDF resume"),
+                ("#contact", "Contact", "Email, phone, LinkedIn, PDF resume"),
                 ("#questions", "More questions", "GEO, tools, and the tricky one"),
             ],
             "cv_btn": "Download the resume (PDF)",
-            "cv_href": "/assets/cv/Resume-Mathis-Bricourt-SEO-GEO-EN.pdf",
+            "cv_lang": "en",
             "lucky": "I'm Feeling Lucky",
         },
         "zero": {

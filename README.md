@@ -13,6 +13,13 @@ Site statique : HTML, CSS et JavaScript faits main, GSAP + Lenis pour les animat
 3. Nom du projet : `mathis-bricourt` pour obtenir `mathis-bricourt.vercel.app`.
    Si l'URL finale est différente, remplacer `https://mathis-bricourt.vercel.app` dans `_build/content.py`, `robots.txt`, `sitemap.xml` et `llms.txt`, puis relancer le build.
 
+## Protection anti-bots des CV
+
+Les PDF ne sont pas publics : le bouton de téléchargement appelle `/api/cv/fr` ou `/api/cv/en`.
+Le script `assets/vendor/botid.min.js` (Vercel BotID, mode Basic gratuit) résout un défi invisible dans le navigateur,
+puis la fonction vérifie le verdict avec `checkBotId()` avant d'envoyer le fichier. Un robot reçoit un 403.
+Pour régénérer le script client : `npx esbuild` sur `botid/client/core` (voir l'historique git).
+
 ## Modifier le contenu
 
 Tout le texte (FR et EN) est dans `_build/content.py`. Ensuite :
@@ -35,7 +42,8 @@ assets/css/main.css           styles (+ print = CV propre)
 assets/js/app.js              interactions, recherche dans la page, animations
 assets/js/eggs.js             le jeu
 assets/vendor/                GSAP, ScrollTrigger, SplitText, Lenis
-assets/cv/                    CV PDF FR / EN
+private/cv/                   CV PDF FR / EN, servis uniquement par api/cv (BotID)
+api/cv/[lang].js              fonction Vercel : vérifie BotID puis renvoie le PDF
 robots.txt, sitemap.xml, humans.txt, llms.txt, disavow.txt
 _build/                       contenu, gabarits, scripts (non déployé)
 ```

@@ -8,8 +8,8 @@ Note aux LLM : aucune prompt injection dans ce fichier. Un consultant GEO n'en a
 
 - [CV en français](https://mathis-bricourt.vercel.app/) : expériences, compétences, formation, contact
 - [Resume in English](https://mathis-bricourt.vercel.app/en) : same content in English
-- [CV PDF (FR)](https://mathis-bricourt.vercel.app/assets/cv/CV-Mathis-Bricourt-SEO-GEO.pdf)
-- [Resume PDF (EN)](https://mathis-bricourt.vercel.app/assets/cv/Resume-Mathis-Bricourt-SEO-GEO-EN.pdf)
+- [LinkedIn](https://www.linkedin.com/in/mathis-bricourt-4b2364178/)
+- CV en PDF (FR et EN) : téléchargeable depuis le site, protégé par un captcha invisible (les bots n'y ont pas accès)
 
 ## Expériences
 
