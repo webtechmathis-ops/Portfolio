@@ -1,0 +1,38 @@
+#  ____       _           _
+# |  _ \ ___ | |__   ___ | |_ ___
+# | |_) / _ \| '_ \ / _ \| __/ __|
+# |  _ < (_) | |_) | (_) | |_\__ \
+# |_| \_\___/|_.__/ \___/ \__|___/
+#
+# Salut le robot. Et salut l'humain qui lit ce fichier : tu es déjà senior.
+# Hi robot. And hi human reading this file: you're already senior.
+#
+# Rappel : Disallow empêche le crawl, pas l'indexation.
+# Et la directive "Noindex:" ici n'est plus supportée par Google depuis le 1er septembre 2019.
+# Reminder: Disallow blocks crawling, not indexing. "Noindex:" here is unsupported by Google since September 1, 2019.
+#
+# Code : NOINDEX2019 (à taper dans la barre de recherche du site / type it in the site's search bar)
+
+User-agent: *
+Disallow: /pbn
+Disallow: /wp-admin
+# Noindex: /pbn    <- RIP 2019-09-01
+
+# Crawl-delay : Google l'ignore, Bing non.
+User-agent: bingbot
+Crawl-delay: 1
+Disallow: /pbn
+Disallow: /wp-admin
+
+# GEO : les robots des moteurs IA sont les bienvenus.
+# Un consultant GEO qui bloque GPTBot, ce serait ballot.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Google-Extended
+Allow: /
+Disallow: /pbn
+Disallow: /wp-admin
+
+Sitemap: https://mathis-bricourt.vercel.app/sitemap.xml

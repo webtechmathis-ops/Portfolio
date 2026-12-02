@@ -1,0 +1,54 @@
+{% macro icon(name) -%}
+{%- if name == 'search' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.6-4.6"/></svg>
+{%- elif name == 'close' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+{%- elif name == 'chev' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+{%- elif name == 'down' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12m0 0-5-5m5 5 5-5M5 20h14"/></svg>
+{%- elif name == 'info' -%}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg>
+{%- endif -%}
+{%- endmacro %}
+
+{% macro site(name, crumb, fav='MB', domain=True) -%}
+<div class="site"><span class="fav" aria-hidden="true">{{ fav }}</span><span><span class="site__name">{{ name }}</span><span class="site__crumb">{% if domain %}<b>mathis-bricourt.vercel.app</b> {% endif %}{{ crumb }}</span></span></div>
+{%- endmacro %}
+
+{% macro head_common(c, base, hashes, title, description, canonical, robots, og_image, egg_total) -%}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+<meta name="robots" content="{{ robots }}">
+{% if canonical %}<link rel="canonical" href="{{ canonical }}">{% endif %}
+<meta name="theme-color" content="#F6F8FC">
+<meta name="author" content="Mathis Bricourt">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/main.css?v={{ hashes.css }}">
+<script>(function(d){var h=d.documentElement;h.className=h.className.replace('no-js','js');try{if(!sessionStorage.getItem('mb.intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&d.querySelector){h.className+=' intro';setTimeout(function(){h.className=h.className.replace(' intro','')},4500)}}catch(e){}})(document);</script>
+{%- endmacro %}
+
+{% macro bar(c, home) -%}
+<a class="skip" href="#contenu">{{ c.ui.skip }}</a>
+<header class="bar">
+  <div class="wrap bar__in">
+    <a class="logo" href="{{ home }}" aria-label="Mathis Bricourt">mathis<span>.</span></a>
+    <form class="search" role="search" data-search action="{{ home }}" method="get">
+      <label class="sr-only" for="q">{{ c.ui.search_label }}</label>
+      <div class="search__box">
+        <input id="q" name="q" type="search" value="{{ c.ui.query }}" autocomplete="off" spellcheck="false" enterkeyhint="search">
+        <button class="icon-btn" type="button" data-clear aria-label="{{ c.ui.clear }}">{{ icon('close') }}</button>
+        <span class="search__sep" aria-hidden="true"></span>
+        <button class="icon-btn" type="submit" aria-label="{{ c.ui.submit }}">{{ icon('search') }}</button>
+      </div>
+    </form>
+    <div class="bar__right">
+      <nav class="lang" aria-label="{{ c.ui.lang_label }}">
+        <a href="/" hreflang="fr" lang="fr"{% if c.lang == 'fr' %} aria-current="true"{% endif %}>FR</a>
+        <a href="/en" hreflang="en" lang="en"{% if c.lang == 'en' %} aria-current="true"{% endif %}>EN</a>
+      </nav>
+      <button class="pr" type="button" data-pr><span class="pr__label">{{ c.ui.pr_label }}</span><span class="pr__bar" aria-hidden="true"></span><span class="pr__n">0/10</span></button>
+    </div>
+  </div>
+</header>
+{%- endmacro %}

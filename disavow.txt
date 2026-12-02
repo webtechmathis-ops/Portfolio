@@ -1,0 +1,14 @@
+# Fichier de désaveu de mathis-bricourt.vercel.app
+# Rempli à la main, comme en octobre 2012, juste après Penguin.
+# Code : DISAVOW (à taper dans la barre de recherche du site)
+#
+# Tous les domaines ci-dessous sont fictifs : le TLD .example est réservé (RFC 2606).
+# Ce fichier n'a jamais été envoyé à Google. Il n'y a rien à désavouer.
+domain:annuaire-seo-gratuit-2009.example
+domain:communique-de-presse-a-1-euro.example
+domain:article-spinne-100-pourcent-unique.example
+domain:footer-links-pas-cher.example
+domain:pbn-de-mon-cousin.example
+domain:commentaires-blog-dofollow.example
+domain:echange-de-liens-reciproque.example
+domain:livre-d-or-de-2008.example

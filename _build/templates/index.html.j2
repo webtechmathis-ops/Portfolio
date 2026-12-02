@@ -1,0 +1,273 @@
+{% from "_macros.html.j2" import icon, site, head_common, bar %}<!DOCTYPE html>
+<!--
+   __  __       _   _     _
+  |  \/  | __ _| |_| |__ (_)___
+  | |\/| |/ _` | __| '_ \| / __|
+  | |  | | (_| | |_| | | | \__ \
+  |_|  |_|\__,_|\__|_| |_|_|___/
+{% if c.lang == 'fr' %}
+  Ctrl+U ? Tu fais partie des gens qui lisent le code source avant le contenu.
+  Bienvenue chez toi. Ce site cache {{ egg_total }} easter eggs pour SEO.
+
+  Celui-ci en est un : le PageRank toolbar a eu sa dernière mise à jour
+  publique fin 2013 et a été retiré en 2016. Le compteur en haut lui rend hommage.
+  Code : PAGERANK (à taper dans la barre de recherche du site)
+{% else %}
+  Ctrl+U? You're one of those people who read the source before the content.
+  Welcome home. This site hides {{ egg_total }} easter eggs for SEOs.
+
+  This is one of them: Toolbar PageRank got its last public update in late 2013
+  and was retired in 2016. The counter up top pays tribute.
+  Code: PAGERANK (type it in the site's search bar)
+{% endif %}-->
+<html lang="{{ c.lang }}" class="no-js">
+<head>
+{{ head_common(c, base, hashes, c.meta.title, c.meta.description, url, "index, follow, max-image-preview:large, noodp, noydir", og, egg_total) }}
+<link rel="alternate" hreflang="fr" href="{{ base }}/">
+<link rel="alternate" hreflang="en" href="{{ base }}/en">
+<link rel="alternate" hreflang="x-default" href="{{ base }}/">
+{% if c.lang == 'fr' %}<!-- hreflang réciproques, x-default compris. Sans lien retour, Google les ignore. On l'a tous oublié au moins une fois. -->
+<!-- noodp, noydir : DMOZ a fermé en mars 2017, le Yahoo Directory fin 2014. Ces deux valeurs ne servent plus à rien. Elles restent par respect. -->
+<!-- Les balises suivantes sont des fossiles. Elles ne servent à rien, c'est pour ça qu'elles sont là. -->{% else %}<!-- Reciprocal hreflang, x-default included. Without return links, Google ignores them. We've all forgotten once. -->
+<!-- noodp, noydir: DMOZ closed in March 2017, the Yahoo Directory at the end of 2014. Both values are useless now. They stay out of respect. -->
+<!-- The following tags are fossils. They do nothing, which is exactly why they're here. -->{% endif %}
+<meta name="keywords" content="{{ c.meta.keywords }}">
+<meta name="revisit-after" content="7 days">
+<meta name="generator" content="{% if c.lang == 'fr' %}Clavier, café et Ctrl+S{% else %}Keyboard, coffee and Ctrl+S{% endif %}">
+<link rel="author" type="text/plain" href="/humans.txt">
+{% if c.lang == 'fr' %}<!-- rel=author + Google+ = Google Authorship, ta photo dans la SERP de 2011 à 2014. Google+ a fermé le 2 avril 2019. Code : AUTHORSHIP -->{% else %}<!-- rel=author + Google+ = Google Authorship, your face in the SERP from 2011 to 2014. Google+ closed on April 2, 2019. Code: AUTHORSHIP -->{% endif %}
+<link rel="next" href="/page-2">
+{% if c.lang == 'fr' %}<!-- rel=next / prev : Google a annoncé en mars 2019 ne plus s'en servir depuis des années. -->
+<!-- UA-XXXXXXX-1 : il y avait un tag Universal Analytics ici. Arrêt du traitement des données le 1er juillet 2023. Aucun tracker ne l'a remplacé. Code : UNIVERSAL -->
+<!-- {Bienvenue|Salut|Bonjour} {cher|chère} {recruteur|recruteuse|SEO senior}. Ce CV {unique|original|100 % inédit} a été {écrit|rédigé|spinné} avec {soin|passion|un logiciel douteux}. Code : {SPINTAX|SPINTAX|SPINTAX} -->{% else %}<!-- rel=next / prev: Google announced in March 2019 it hadn't used them for years. -->
+<!-- UA-XXXXXXX-1: a Universal Analytics tag used to live here. Data processing stopped on July 1, 2023. No tracker replaced it. Code: UNIVERSAL -->
+<!-- {Welcome|Hi|Hello} {dear|kind} {recruiter|hiring manager|senior SEO}. This {unique|original|100% fresh} resume was {written|crafted|spun} with {care|passion|dubious software}. Code: {SPINTAX|SPINTAX|SPINTAX} -->{% endif %}
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Mathis Bricourt">
+<meta property="og:locale" content="{{ c.locale }}">
+<meta property="og:locale:alternate" content="{{ 'en_US' if c.lang == 'fr' else 'fr_FR' }}">
+<meta property="og:title" content="{{ c.meta.title }}">
+<meta property="og:description" content="{{ c.meta.description }}">
+<meta property="og:url" content="{{ url }}">
+<meta property="og:image" content="{{ base }}{{ og }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{ c.meta.og_alt }}">
+<meta property="profile:first_name" content="Mathis">
+<meta property="profile:last_name" content="Bricourt">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ c.meta.title }}">
+<meta name="twitter:description" content="{{ c.meta.description }}">
+<meta name="twitter:image" content="{{ base }}{{ og }}">
+<script type="application/ld+json">{{ jsonld | safe }}</script>
+<script src="/assets/vendor/gsap.min.js" defer></script>
+<script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="/assets/vendor/SplitText.min.js" defer></script>
+<script src="/assets/vendor/lenis.min.js" defer></script>
+<script src="/assets/js/eggs.js?v={{ hashes.eggs }}" defer></script>
+<script src="/assets/js/app.js?v={{ hashes.app }}" defer></script>
+</head>
+<body data-email="__SITE_EMAIL__">
+<noscript><div class="noscript">{{ c.ui.noscript | safe }}</div></noscript>
+{{ bar(c, c.path) }}
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap tabs__in">
+    {% for id, label in c.ui.tabs %}<a href="#{{ id }}"{% if loop.first %} class="is-active"{% endif %}>{{ label }}</a>{% endfor %}
+  </div>
+</nav>
+
+<main id="contenu">
+  <section class="hero" id="tous" aria-labelledby="hero-name">
+    <div class="wrap hero__grid">
+      <div class="hero__main">
+        <div class="hero__lead">
+          <p class="stats" data-stats data-intro>{{ c.ui.stats | safe }}</p>
+          <div data-intro>{{ site('Mathis Bricourt', c.ui.crumb) }}</div>
+        </div>
+        <h1 class="hero__name" id="hero-name"><a href="{{ c.hero.name_href }}"><span class="line">{{ c.hero.name[0] }}</span><span class="line">{{ c.hero.name[1] }}</span></a></h1>
+        <p class="hero__role" data-intro>{{ c.hero.role }}</p>
+        <p class="hero__snippet" data-intro>{{ c.hero.snippet | safe }}</p>
+        <div class="sitelinks" data-intro>
+          {% for href, t, p in c.hero.sitelinks %}<div><a href="{{ href }}">{{ t }}</a><p>{{ p }}</p></div>
+          {% endfor %}
+        </div>
+        <div class="hero__actions" data-intro>
+          <a class="btn btn--solid" href="{{ c.hero.cv_href }}" download>{{ icon('down') }}<span>{{ c.hero.cv_btn }}</span></a>
+          <button class="btn" type="button" data-lucky>{{ c.hero.lucky }}</button>
+        </div>
+      </div>
+      <figure class="hero__photo" data-intro>
+        <div class="frame">
+          <picture>
+            <source type="image/avif" srcset="/assets/img/{{ photo }}-360.avif 360w, /assets/img/{{ photo }}.avif 600w" sizes="(max-width: 760px) 120px, 27vw">
+            <source type="image/webp" srcset="/assets/img/{{ photo }}-360.webp 360w, /assets/img/{{ photo }}.webp 600w" sizes="(max-width: 760px) 120px, 27vw">
+            <img src="/assets/img/{{ photo }}.jpg" width="600" height="600" alt="{{ c.hero.photo_alt }}" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="zero" aria-labelledby="zero-h">
+    <div class="wrap">
+      <p class="zero__label" id="zero-h">{{ icon('info') }}<span>{{ c.zero.label }}</span></p>
+      <blockquote class="zero__quote"><p>{{ c.zero.quote }}</p></blockquote>
+      <div class="zero__src">{{ site(c.zero.src_name, c.zero.src_crumb) }}</div>
+    </div>
+  </section>
+
+  <div class="wrap serp">
+    <div class="serp__main">
+      <section class="block" id="apercu" aria-labelledby="aio-h">
+        <div class="aio">
+          <div class="aio__head"><button class="spark" type="button" data-spark aria-label="{{ c.aio.spark_label }}">✦</button><h2 id="aio-h">{{ c.aio.label }}</h2></div>
+          <p class="aio__text">{{ c.aio.text | safe }}</p>
+          <div class="aio__more" id="aio-more" hidden>
+            <ul class="aio__list">{% for li in c.aio.more %}<li>{{ li }}</li>{% endfor %}</ul>
+            <div class="aio__src">{% for s in c.aio.sources %}<span>{{ s }}</span>{% endfor %}</div>
+          </div>
+          <button class="aio__toggle" type="button" data-aio-toggle aria-expanded="false" aria-controls="aio-more"><span>{{ c.aio.toggle }}</span>{{ icon('chev') }}</button>
+          <p class="aio__note">{{ c.aio.note }}</p>
+        </div>
+      </section>
+
+      <section class="block" id="experiences" aria-labelledby="exp-h">
+        <h2 class="block__h" id="exp-h">{{ c.exp_h }}</h2>
+        {% for e in c.experiences %}
+        <article class="result">
+          {{ site(e.org, e.crumb, e.fav, False) }}
+          <h3 class="result__title"><span>{{ e.title }}</span></h3>
+          <p class="result__meta"><b>{{ e.dates }}</b></p>
+          <ul class="result__body">{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+          {% if e.rich %}<p class="rich"><strong>{{ e.rich[0] }}</strong><small>{{ e.rich[1] }}</small></p>{% endif %}
+          {% if e.chips %}<div class="chips">{% for ch in e.chips %}<span>{{ ch }}</span>{% endfor %}</div>{% endif %}
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="block" id="competences" aria-labelledby="skills-h">
+        <h2 class="block__h" id="skills-h">{{ c.related_h }}</h2>
+        <p class="block__sub">{{ c.related_sub }}</p>
+        <div class="related">
+          {% for g, items in c.skills %}
+          <div>
+            <h3>{{ g }}</h3>
+            <ul>{% for it in items %}<li><button class="q-chip" type="button" data-q="{{ it }}">{{ icon('search') }}<span>{{ it }}</span></button></li>{% endfor %}</ul>
+          </div>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="block" id="projets" aria-labelledby="proj-h">
+        <h2 class="block__h" id="proj-h">{{ c.projects_h }}</h2>
+        <div class="cards">
+          {% for p in c.projects %}
+          <article class="card">
+            <span class="card__k">{{ p.k }}</span>
+            <h3>{% if p.href %}<a href="{{ p.href }}" rel="noopener" target="_blank">{{ p.t }}</a>{% else %}{{ p.t }}{% endif %}</h3>
+            <p>{{ p.p }}</p>
+          </article>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="block" id="formation" aria-labelledby="edu-h">
+        <h2 class="block__h" id="edu-h">{{ c.edu_h }}</h2>
+        {% for e in c.education %}
+        <article class="result">
+          {{ site(e.org, e.crumb, e.fav, False) }}
+          <h3 class="result__title"><span>{{ e.title }}</span></h3>
+          <p class="result__meta">{{ e.meta }}</p>
+        </article>
+        {% endfor %}
+      </section>
+
+      <section class="block no-print" id="questions" aria-labelledby="paa-h">
+        <h2 class="block__h" id="paa-h">{{ c.paa_h }}</h2>
+        <div class="paa">
+          {% for q in c.paa %}
+          <details{% if q.egg %} data-egg="{{ q.egg }}"{% endif %}>
+            <summary><span>{{ q.q }}</span>{{ icon('chev') }}</summary>
+            <div class="paa__a">{% if q.big %}<p class="paa__big">{{ q.big }}</p>{% endif %}{% for a in q.a %}<p>{{ a }}</p>{% endfor %}</div>
+          </details>
+          {% endfor %}
+        </div>
+      </section>
+
+      <section class="block" id="contact" aria-labelledby="contact-h">
+        <div class="ad">
+          <p class="ad__tag">{{ c.contact.tag }}</p>
+          <div class="ad__site">{{ site('Mathis Bricourt', c.contact.crumb) }}</div>
+          <h2 class="ad__title" id="contact-h">{{ c.contact.title }}</h2>
+          <div data-email-block="__SITE_EMAIL__"><a class="ad__mail" href="mailto:__SITE_EMAIL__">__SITE_EMAIL__</a></div>
+          <div class="ad__row">
+            <button class="btn phone-btn" type="button" data-phone>{{ c.contact.phone }}</button>
+            <button class="btn" type="button" data-copy="__SITE_EMAIL__" data-email-block="__SITE_EMAIL__"><span>{{ c.contact.copy_label }}</span></button>
+            {% if linkedin %}<a class="btn" href="{{ linkedin }}" rel="me noopener" target="_blank">{{ c.contact.linkedin }}</a>{% endif %}
+            <a class="btn btn--solid" href="/assets/cv/CV-Mathis-Bricourt-SEO-GEO.pdf" download>{{ icon('down') }}<span>{{ c.contact.cv_fr }}</span></a>
+            <a class="btn" href="/assets/cv/Resume-Mathis-Bricourt-SEO-GEO-EN.pdf" download>{{ icon('down') }}<span>{{ c.contact.cv_en }}</span></a>
+          </div>
+          <p class="ad__note">{{ c.contact.note }}</p>
+        </div>
+      </section>
+      <p class="print-only">{{ c.print }}</p>
+    </div>
+
+    <aside class="serp__side" aria-labelledby="kp-h">
+      <div class="kp">
+        <div class="kp__top">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/{{ photo }}-128.webp">
+            <img src="/assets/img/{{ photo }}-128.jpg" width="64" height="64" alt="" loading="lazy" decoding="async">
+          </picture>
+          <div><h2 id="kp-h">Mathis Bricourt</h2><p class="kp__role">{{ c.kp.role }}</p></div>
+        </div>
+        <p class="kp__desc">{{ c.kp.desc }}<small>{{ c.kp.desc_src }}</small></p>
+        <dl class="kp__facts">
+          {% for k, v in c.kp.facts %}<div><dt>{{ k }}</dt><dd>{{ v }}</dd></div>
+          {% endfor %}
+        </dl>
+        <div class="kp__links">
+          <a href="mailto:__SITE_EMAIL__" data-email-block="__SITE_EMAIL__">{{ c.kp.mail }}</a>
+          {% if linkedin %}<a href="{{ linkedin }}" rel="me noopener" target="_blank">LinkedIn</a>{% endif %}
+          <a href="{{ c.hero.cv_href }}" download>{{ c.kp.cv }}</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <nav class="pager" aria-label="{{ c.pager.label }}">
+    <div class="wrap">
+      <div class="pager__in">
+        <span class="pager__col" aria-hidden="true"><span class="pager__word">M</span><span class="pager__n">&nbsp;</span></span>
+        {% for n in range(1, 11) %}<span class="pager__col{% if n == 1 %} is-current{% endif %}"><span class="pager__word" aria-hidden="true">a</span>{% if n == 1 %}<span class="pager__n" aria-current="page">1</span>{% elif n == 2 %}<a class="pager__n" href="/page-2">2</a>{% else %}<button class="pager__n" type="button" data-deep="{{ n }}">{{ n }}</button>{% endif %}</span>{% endfor %}
+        <span class="pager__col" aria-hidden="true"><span class="pager__word">this</span><span class="pager__n">&nbsp;</span></span>
+      </div>
+      <a class="pager__next" href="/page-2">{{ c.pager.next }} ›</a>
+    </div>
+  </nav>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__row">
+      <span class="foot__loc"><i aria-hidden="true"></i><b>{{ c.foot.loc }}</b></span>
+      <span>{{ c.foot.loc_note }}</span>
+    </div>
+    <div class="foot__row" data-stuffing-host>
+      <span>{{ c.foot.privacy }}</span>
+      <a href="/sitemap.xml">{{ c.foot.sitemap }}</a>
+      <a href="/humans.txt">humans.txt</a>
+      <a href="/llms.txt">llms.txt</a>
+      <div class="foot__right">
+        <button class="linkish" type="button" data-density>SEO</button>
+        <button class="linkish" type="button" data-footer2010 aria-expanded="false" aria-controls="f2010">{{ c.foot.footer2010 }}</button>
+        <button class="hat" type="button" data-blackhat aria-pressed="false" aria-label="{{ c.foot.hat }}" title="{{ c.foot.hat }}">🎩</button>
+        <span>{{ c.foot.made }}</span>
+      </div>
+    </div>
+    <div class="footer2010" id="f2010" hidden></div>
+  </div>
+</footer>
+</body>
+</html>

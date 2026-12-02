@@ -1,0 +1,29 @@
+/* TEAM */
+SEO / GEO, design, code et œufs de Pâques : Mathis Bricourt
+Contact : __SITE_EMAIL__
+Lieu : Saint-Ouen-sur-Seine, France
+
+/* THANKS */
+À celles et ceux qui ont appris le SEO à toute une génération, souvent sans le savoir :
+
+Olivier Andrieu, Abondance et "Réussir son référencement web"
+Olivier Duffez, WebRankInfo
+Laurent Bourrelly, le cocon sémantique
+Sylvain et Guillaume Peyronnet, Babbar et YourText.Guru
+NinjaLinker, pour le côté obscur expliqué en clair
+Matt Cutts, pour les vidéos Webmaster Help
+John Mueller, pour "it depends"
+
+Et à tous les participants des concours SEO, mangeurs de cigognes compris.
+
+/* SITE */
+Dernière mise à jour : 2026/12/02
+Langues : français, anglais
+Standards : HTML, CSS, JavaScript. Zéro framework, zéro cookie, zéro tracker.
+Composants : GSAP, Lenis
+Polices : Inter Tight, JetBrains Mono
+Outils : Claude Code, Git, Vercel
+
+/* EGG */
+Code : HUMANSTXT (à taper dans la barre de recherche du site)
+P.S. Un fichier de désaveu traîne à la racine, comme en octobre 2012.

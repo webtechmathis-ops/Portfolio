@@ -1,0 +1,23 @@
+{% from "_macros.html.j2" import head_common, bar %}<!DOCTYPE html>
+<!-- {{ comment }} -->
+<html lang="fr" class="no-js">
+<head>
+{{ head_common(c, base, hashes, title, desc, None, "noindex, nofollow, noarchive", og, egg_total) }}
+<script src="/assets/js/eggs.js?v={{ hashes.eggs }}" defer></script>
+</head>
+<body data-egg="{{ p.egg }}" data-bilingual data-email="__SITE_EMAIL__">
+{{ bar(c, '/') }}
+<main id="contenu" class="eggpage">
+  <div class="wrap">
+    <p class="eggpage__big">{{ p.big }}</p>
+    <h1 class="eggpage__t">{{ p.fr[0] }}</h1>
+    {% for line in p.fr[1] %}<p class="eggpage__p">{{ line }}</p>{% endfor %}
+    <p class="eggpage__en" lang="en"><b>{{ p.en[0] }}</b> {{ p.en[1] }}</p>
+    <div class="hero__actions">
+      <a class="btn btn--solid" href="/">{{ p.back_fr }}</a>
+      <a class="btn" href="/en" hreflang="en" lang="en">{{ p.back_en }}</a>
+    </div>
+  </div>
+</main>
+</body>
+</html>

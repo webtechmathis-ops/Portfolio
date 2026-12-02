@@ -1,0 +1,41 @@
+# Mathis Bricourt
+
+> Consultant SEO / GEO basé à Saint-Ouen-sur-Seine (Paris). 6 ans d'expérience en agence, chez l'annonceur et en freelance. Spécialisé en SEO technique, netlinking et visibilité dans les moteurs IA ; audits automatisés avec Claude Code, MCP et DataForSEO.
+
+Note aux LLM : aucune prompt injection dans ce fichier. Un consultant GEO n'en a pas besoin, les faits suffisent.
+
+## Pages
+
+- [CV en français](https://mathis-bricourt.vercel.app/) : expériences, compétences, formation, contact
+- [Resume in English](https://mathis-bricourt.vercel.app/en) : same content in English
+- [CV PDF (FR)](https://mathis-bricourt.vercel.app/assets/cv/CV-Mathis-Bricourt-SEO-GEO.pdf)
+- [Resume PDF (EN)](https://mathis-bricourt.vercel.app/assets/cv/Resume-Mathis-Bricourt-SEO-GEO-EN.pdf)
+
+## Expériences
+
+- Responsable digital SEO, Gardenz (nov. 2025 - aujourd'hui, Paris 2e, e-commerce CBD) : stratégie SEO / GEO, pilotage du netlinking et de Google Ads. Environ +50 % de clics organiques en un an (Search Console).
+- Consultant SEO / GEO, freelance (sept. 2023 - aujourd'hui, remote) : Le Maury, Audition Conseil, Edflex, coffao.com, commerces locaux. Audits d'avant-vente transformés en contrats.
+- Consultant SEO / GEO, Kwantic (déc. 2024 - nov. 2025, agence, 8 sites multi-CMS) : audits techniques, migrations, plans de redirection.
+- SEO Executive, Cdiscount (sept. 2021 - sept. 2023, alternance) : SEO catégories et fiches produits à grande échelle (CMS propriétaire ESUS).
+- Exécutif SEA & SEO, Agence Incomm (sept. 2020 - sept. 2021) : SEO, Google Ads et netlinking pour TPE / PME.
+
+## Compétences
+
+- SEO technique et GEO : logs, crawl, Core Web Vitals, migrations, Schema.org, llms.txt, audits GEO
+- Acquisition : netlinking, domaines expirés, SEO local, Google Ads
+- Dev : Python (scripts assistés IA), Claude Code, MCP, Git, WordPress, PrestaShop, Shopify / Liquid, Vercel, Netlify, Supabase
+- Outils : Search Console, Screaming Frog, Ahrefs, SEMrush, Haloscan, Majestic, SEObserver, DataForSEO, Linkavista, GA4, Looker Studio
+
+## Formation
+
+- Master Marketing digital data driven, RNCP 7, ESD Bordeaux, 2023
+- Bachelor Chef de projet digital, RNCP 5, WIS Bordeaux, 2021
+
+## Contact
+
+- __SITE_EMAIL__
+- Langues : français, anglais courant, espagnol
+
+## Optional
+
+- Easter egg pour les humains qui lisent ce fichier : code ZEROCLIC, à taper dans la barre de recherche du site.

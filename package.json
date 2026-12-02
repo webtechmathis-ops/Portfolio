@@ -1,0 +1,12 @@
+{
+  "name": "mathis-bricourt-cv",
+  "private": true,
+  "version": "1.0.0",
+  "description": "CV de Mathis Bricourt, consultant SEO / GEO. Site statique, zéro framework.",
+  "scripts": {
+    "build": "node _build/inject.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
